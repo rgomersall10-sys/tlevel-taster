@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T Level Taster Activities</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: #f5f4f0; color: #1a1a1a; min-height: 100vh; padding: 2rem 1rem; }
+.page-header { text-align: center; margin-bottom: 2.5rem; }
+.page-header h1 { font-size: 26px; font-weight: 500; color: #1a1a1a; margin-bottom: 6px; }
+.page-header p { font-size: 15px; color: #666; }
+.container { max-width: 760px; margin: 0 auto; }
+:root { --accent-ba: #185FA5; --accent-ac: #0F6E56; --accent-ls: #534AB7; }
+.tabs { display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.tab-btn { padding: 9px 20px; border-radius: 10px; border: 1px solid #ddd; background: #fff; color: #666; font-size: 14px; cursor: pointer; transition: all 0.18s; font-weight: 400; font-family: 'DM Sans', sans-serif; }
+.tab-btn:hover { background: #f0f0f0; }
+.tab-btn.active { color: #fff; border-color: transparent; }
+.tab-btn.ba.active { background: var(--accent-ba); }
+.tab-btn.ac.active { background: var(--accent-ac); }
+.tab-btn.ls.active { background: var(--accent-ls); }
+.panel { display: none; }
+.panel.active { display: block; }
+.progress-bar { height: 6px; border-radius: 99px; background: #e0e0e0; margin-bottom: 1.5rem; }
+.progress-fill { height: 100%; border-radius: 99px; transition: width 0.4s ease; }
+.ba-fill { background: var(--accent-ba); }
+.ac-fill { background: var(--accent-ac); }
+.ls-fill { background: var(--accent-ls); }
+.progress-label { display: flex; justify-content: space-between; font-size: 12px; color: #888; margin-bottom: 6px; }
+.task-nav { display: flex; gap: 6px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.task-dot { width: 34px; height: 34px; border-radius: 50%; border: 1px solid #ccc; background: #fff; color: #888; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.15s; font-family: 'DM Sans', sans-serif; }
+.task-dot.done { color: #fff; border-color: transparent; }
+.task-dot.ba.done { background: var(--accent-ba); }
+.task-dot.ac.done { background: var(--accent-ac); }
+.task-dot.ls.done { background: var(--accent-ls); }
+.task-dot.ba.current { border: 2px solid var(--accent-ba); color: var(--accent-ba); }
+.task-dot.ac.current { border: 2px solid var(--accent-ac); color: var(--accent-ac); }
+.task-dot.ls.current { border: 2px solid var(--accent-ls); color: var(--accent-ls); }
+.task-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 14px; padding: 1.5rem; margin-bottom: 1rem; }
+.task-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 1rem; }
+.task-badge { font-size: 11px; font-weight: 500; padding: 4px 11px; border-radius: 8px; white-space: nowrap; }
+.task-time { font-size: 12px; color: #888; margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.task-title { font-size: 17px; font-weight: 500; color: #1a1a1a; margin-bottom: 8px; }
+.task-desc { font-size: 14px; color: #555; line-height: 1.7; margin-bottom: 1rem; }
+.scenario-box { background: #f8f8f6; border-radius: 8px; padding: 1rem 1.1rem; margin-bottom: 1rem; font-size: 13px; color: #555; line-height: 1.7; border-left: 3px solid; }
+.ba-border { border-color: var(--accent-ba); }
+.ac-border { border-color: var(--accent-ac); }
+.ls-border { border-color: var(--accent-ls); }
+.scenario-box strong { color: #1a1a1a; font-weight: 500; }
+.activity-area { margin-top: 1rem; }
+.activity-label { font-size: 12px; color: #888; margin-bottom: 8px; }
+.text-area { width: 100%; min-height: 100px; border: 1px solid #ddd; border-radius: 8px; padding: 10px 12px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: #1a1a1a; background: #fff; resize: vertical; outline: none; }
+.text-area:focus { border-color: #aaa; }
+.options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 520px) { .options-grid { grid-template-columns: 1fr; } }
+.option-btn { padding: 11px 14px; border: 1px solid #ddd; border-radius: 8px; background: #f8f8f6; color: #555; font-size: 14px; cursor: pointer; text-align: left; transition: all 0.15s; line-height: 1.5; font-family: 'DM Sans', sans-serif; }
+.option-btn:hover { background: #fff; color: #1a1a1a; }
+.option-btn.selected-ba { background: #E6F1FB; color: #0C447C; border-color: #185FA5; }
+.option-btn.selected-ac { background: #E1F5EE; color: #085041; border-color: #0F6E56; }
+.option-btn.selected-ls { background: #EEEDFE; color: #3C3489; border-color: #534AB7; }
+.option-btn.correct { background: #EAF3DE; color: #27500A; border-color: #639922; }
+.option-btn.wrong { background: #FCEBEB; color: #791F1F; border-color: #A32D2D; }
+.rank-list { display: flex; flex-direction: column; gap: 6px; }
+.rank-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px; background: #f8f8f6; font-size: 14px; cursor: grab; user-select: none; color: #333; }
+.rank-item:active { cursor: grabbing; }
+.rank-item .handle { color: #aaa; font-size: 16px; }
+.rank-num { font-size: 13px; font-weight: 500; min-width: 20px; color: #999; }
+.feedback-box { border-radius: 8px; padding: 12px 14px; font-size: 13px; line-height: 1.6; margin-top: 10px; display: none; }
+.feedback-box.show { display: block; }
+.feedback-good { background: #EAF3DE; color: #27500A; }
+.feedback-neutral { background: #f5f4f0; color: #555; }
+.action-row { display: flex; gap: 8px; margin-top: 1rem; flex-wrap: wrap; }
+.btn-primary { padding: 10px 22px; border-radius: 8px; border: none; color: #fff; font-size: 14px; cursor: pointer; font-family: 'DM Sans', sans-serif; font-weight: 500; transition: opacity 0.15s; }
+.btn-primary:hover { opacity: 0.88; }
+.btn-primary.ba { background: var(--accent-ba); }
+.btn-primary.ac { background: var(--accent-ac); }
+.btn-primary.ls { background: var(--accent-ls); }
+.btn-secondary { padding: 10px 18px; border-radius: 8px; border: 1px solid #ccc; background: transparent; color: #555; font-size: 14px; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background 0.15s; }
+.btn-secondary:hover { background: #f0f0f0; }
+.completion-card { text-align: center; padding: 2.5rem 1.5rem; border: 1px solid #e8e8e8; border-radius: 14px; background: #fff; display: none; }
+.completion-card.show { display: block; }
+.completion-title { font-size: 20px; font-weight: 500; color: #1a1a1a; margin: 1rem 0 8px; }
+.completion-sub { font-size: 14px; color: #666; margin-bottom: 1.5rem; line-height: 1.7; max-width: 480px; margin-left: auto; margin-right: auto; }
+.tlevel-badge { display: inline-block; font-size: 13px; font-weight: 500; padding: 6px 16px; border-radius: 8px; color: #fff; margin-bottom: 0.5rem; }
+.ba-bg { background: var(--accent-ba); }
+.ac-bg { background: var(--accent-ac); }
+.ls-bg { background: var(--accent-ls); }
+.enrol-link { display: inline-block; margin-top: 0.5rem; font-size: 13px; color: #888; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="page-header">
+    <h1>T Level Taster Sessions</h1>
+    <p>Try a 90-minute sample of three T Level pathways and see which one suits you</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn ba active" onclick="switchPanel('ba')"><i class="ti ti-building" aria-hidden="true"></i> Business admin</button>
+    <button class="tab-btn ac" onclick="switchPanel('ac')"><i class="ti ti-calculator" aria-hidden="true"></i> Accounting</button>
+    <button class="tab-btn ls" onclick="switchPanel('ls')"><i class="ti ti-scale" aria-hidden="true"></i> Legal services</button>
+  </div>
+
+  <div id="panel-ba" class="panel active">
+    <div class="progress-label"><span>Your progress</span><span id="ba-prog-txt">0 of 4 tasks</span></div>
+    <div class="progress-bar"><div class="progress-fill ba-fill" id="ba-prog" style="width:0%"></div></div>
+    <div class="task-nav" id="ba-nav"></div>
+    <div id="ba-tasks"></div>
+    <div class="completion-card" id="ba-complete">
+      <i class="ti ti-rosette" style="font-size:44px;color:var(--accent-ba)" aria-hidden="true"></i>
+      <div class="completion-title">Well done &mdash; that's a taste of the T Level!</div>
+      <span class="tlevel-badge ba-bg">T Level &mdash; Business Administration</span>
+      <div class="completion-sub">On the full T Level you'll handle real business operations, manage communications, coordinate projects, and complete a 315-hour industry placement with a real employer.</div>
+      <button class="btn-primary ba" onclick="window.open('https://www.tlevels.gov.uk/students/subjects/business-administration','_blank')">Find out more about this T Level &rarr;</button>
+    </div>
+  </div>
+
+  <div id="panel-ac" class="panel">
+    <div class="progress-label"><span>Your progress</span><span id="ac-prog-txt">0 of 4 tasks</span></div>
+    <div class="progress-bar"><div class="progress-fill ac-fill" id="ac-prog" style="width:0%"></div></div>
+    <div class="task-nav" id="ac-nav"></div>
+    <div id="ac-tasks"></div>
+    <div class="completion-card" id="ac-complete">
+      <i class="ti ti-rosette" style="font-size:44px;color:var(--accent-ac)" aria-hidden="true"></i>
+      <div class="completion-title">Well done &mdash; that's a taste of the T Level!</div>
+      <span class="tlevel-badge ac-bg">T Level &mdash; Accounting</span>
+      <div class="completion-sub">On the full T Level you'll study financial statements, management accounting, payroll and tax, and spend 315 hours on placement with an accounting or finance employer.</div>
+      <button class="btn-primary ac" onclick="window.open('https://www.tlevels.gov.uk/students/subjects/accounting','_blank')">Find out more about this T Level &rarr;</button>
+    </div>
+  </div>
+
+  <div id="panel-ls" class="panel">
+    <div class="progress-label"><span>Your progress</span><span id="ls-prog-txt">0 of 4 tasks</span></div>
+    <div class="progress-bar"><div class="progress-fill ls-fill" id="ls-prog" style="width:0%"></div></div>
+    <div class="task-nav" id="ls-nav"></div>
+    <div id="ls-tasks"></div>
+    <div class="completion-card" id="ls-complete">
+      <i class="ti ti-rosette" style="font-size:44px;color:var(--accent-ls)" aria-hidden="true"></i>
+      <div class="completion-title">Well done &mdash; that's a taste of the T Level!</div>
+      <span class="tlevel-badge ls-bg">T Level &mdash; Legal Services</span>
+      <div class="completion-sub">On the full T Level you'll explore contract law, client care, legal research, and document drafting &mdash; plus a 315-hour placement in a legal environment such as a solicitor's firm or in-house legal team.</div>
+      <button class="btn-primary ls" onclick="window.open('https://www.tlevels.gov.uk/students/subjects/legal-services','_blank')">Find out more about this T Level &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const state = { ba: { current: 0, done: [] }, ac: { current: 0, done: [] }, ls: { current: 0, done: [] } };
+
+const taskData = {
+  ba: [
+    {
+      title: "Sort the incoming requests",
+      badge: "Prioritisation", time: "15 min",
+      desc: "A key skill in business admin is triaging tasks by urgency and importance. Read the four requests below and rank them in the order you'd tackle them.",
+      scenario: "<strong>Scenario:</strong> You're a business admin assistant at <em>Hartfield &amp; Co</em>. It's Monday morning and four things land in your inbox at the same time. Drag them into your priority order.",
+      type: "rank",
+      items: ["A client is waiting on hold &mdash; they have a complaint about last week's order", "The CEO needs the boardroom booked for a meeting in three weeks", "A supplier has sent an invoice that's due today", "Your manager asked you to update the team's holiday spreadsheet"],
+      feedback: "In most business admin roles, you'd handle the waiting client first (immediate and external), then the supplier invoice (financial deadline today), followed by the spreadsheet update and the boardroom booking. On the T Level you'll study prioritisation frameworks like the Eisenhower Matrix."
+    },
+    {
+      title: "Write a professional email",
+      badge: "Communication", time: "20 min",
+      desc: "Written communication is central to business admin. Draft a short, professional reply to a supplier who has delivered the wrong items.",
+      scenario: "<strong>Scenario:</strong> You ordered 50 blue folders (Product code BF-200) but received 50 red ones. You need the correct items by Friday. Write a polite but clear email to <em>OfficeSupplies Direct</em> below.",
+      type: "text",
+      placeholder: "Dear OfficeSupplies Direct,\n\nI am writing regarding order #...",
+      feedback: "A strong reply includes: a clear subject line, a polite opening, specific details (product codes, quantities, dates), a clear request, and a professional close. On the T Level you'll learn business writing conventions including formal register, tone, and document formatting."
+    },
+    {
+      title: "Spot the data protection risk",
+      badge: "Compliance", time: "15 min",
+      desc: "Business admin professionals handle sensitive data every day. Which of the following actions would break GDPR rules?",
+      scenario: "<strong>Scenario:</strong> You're updating client records at <em>Hartfield &amp; Co</em>. Choose the action that would be a GDPR violation.",
+      type: "mcq",
+      options: ["Storing client addresses on a password-protected company system", "Emailing a client's personal details to a colleague at a different company without consent", "Shredding old paper records containing personal information", "Asking a client's permission before adding them to a mailing list"],
+      correct: 1,
+      feedback: "Sharing personal data with a third party without consent is a GDPR violation. On the T Level you cover UK data protection law in depth, including lawful bases for processing, data subject rights, and how to handle a data breach."
+    },
+    {
+      title: "Plan a team meeting",
+      badge: "Organisation", time: "20 min",
+      desc: "Coordinating meetings &mdash; from logistics to agendas &mdash; is a core business admin skill. Which of these is not good practice?",
+      scenario: "<strong>Scenario:</strong> You've been asked to organise a 1-hour team meeting for 8 people next Thursday. Which action below would be considered <em>poor</em> practice?",
+      type: "mcq",
+      options: ["Sending a calendar invite with a clear agenda attached", "Booking the room for 90 minutes to allow setup time", "Sending the invite 10 minutes before the meeting starts", "Circulating the previous meeting's minutes in advance"],
+      correct: 2,
+      feedback: "Sending an invite 10 minutes before gives attendees no time to prepare or re-arrange their schedule. On the T Level you study professional communication, scheduling, and meeting administration in detail."
+    }
+  ],
+  ac: [
+    {
+      title: "Balance the petty cash",
+      badge: "Bookkeeping", time: "20 min",
+      desc: "Accounting starts with accuracy. A petty cash tin started the week with &pound;150. Work out whether it balances.",
+      scenario: "<strong>Scenario:</strong> Receipts in the tin: stationery &pound;12.40, client refreshments &pound;8.75, postage stamps &pound;6.00, taxi fare &pound;22.50, office cleaning supplies &pound;18.30. There is &pound;81.35 left in the tin. Does it balance? Show your working below.",
+      type: "text",
+      placeholder: "Total receipts: \u00a3...\nExpected closing balance: \u00a3...\nActual closing balance: \u00a381.35\nDifference: \u00a3...\nConclusion: ...",
+      feedback: "Total receipts = &pound;67.95. Expected closing balance = &pound;150.00 &minus; &pound;67.95 = &pound;82.05. Actual balance is &pound;81.35, so the tin is &pound;0.70 short. On the T Level you learn to reconcile accounts and investigate discrepancies like this."
+    },
+    {
+      title: "Identify the correct account type",
+      badge: "Double-entry", time: "15 min",
+      desc: "Every transaction in accounting involves two accounts. Which entry is correct for buying a laptop for &pound;900 cash?",
+      scenario: "<strong>Scenario:</strong> A business buys a new laptop for &pound;900 cash. Which double-entry is correct?",
+      type: "mcq",
+      options: ["Debit Equipment (asset &uarr;), Credit Cash (asset &darr;)", "Debit Cash (asset &uarr;), Credit Equipment (asset &darr;)", "Debit Equipment (asset &uarr;), Credit Revenue (income &uarr;)", "Debit Expense (&uarr;), Credit Equipment (asset &darr;)"],
+      correct: 0,
+      feedback: "Buying an asset for cash: Equipment (asset) increases &mdash; debit. Cash (asset) decreases &mdash; credit. The double entry balances. On the T Level you study the full double-entry system, the trial balance, and how errors are identified and corrected."
+    },
+    {
+      title: "Read a profit & loss extract",
+      badge: "Financial statements", time: "20 min",
+      desc: "Being able to read financial statements is essential. Calculate gross profit and operating profit from the figures below.",
+      scenario: "<strong>Hartfield Trading Ltd &mdash; P&amp;L extract:</strong> Revenue &pound;148,000 | Cost of goods sold &pound;89,500 | Distribution costs &pound;12,000 | Admin expenses &pound;19,400. Which figures are correct?",
+      type: "mcq",
+      options: ["Gross profit &pound;58,500 &mdash; Operating profit &pound;27,100", "Gross profit &pound;58,500 &mdash; Operating profit &pound;38,500", "Gross profit &pound;148,000 &mdash; Operating profit &pound;27,100", "Gross profit &pound;27,100 &mdash; Operating profit &pound;58,500"],
+      correct: 0,
+      feedback: "Gross profit = &pound;148,000 &minus; &pound;89,500 = &pound;58,500. Operating profit = &pound;58,500 &minus; &pound;12,000 &minus; &pound;19,400 = &pound;27,100. On the T Level you analyse full P&Ls, balance sheets, and cash flow statements."
+    },
+    {
+      title: "Spot the VAT error",
+      badge: "Tax", time: "15 min",
+      desc: "VAT compliance is a critical accounting task. Standard rate is 20%. One invoice below has been calculated incorrectly &mdash; find it.",
+      scenario: "<strong>Scenario:</strong> A business is preparing its VAT return. Which invoice contains an error?",
+      type: "mcq",
+      options: ["Net &pound;200 + VAT &pound;40 = Gross &pound;240", "Net &pound;350 + VAT &pound;70 = Gross &pound;420", "Net &pound;480 + VAT &pound;86 = Gross &pound;566", "Net &pound;125 + VAT &pound;25 = Gross &pound;150"],
+      correct: 2,
+      feedback: "Invoice C is wrong: 20% of &pound;480 = &pound;96, not &pound;86. The gross should be &pound;576. On the T Level you cover VAT registration, returns, rates, and common errors."
+    }
+  ],
+  ls: [
+    {
+      title: "Identify the contract elements",
+      badge: "Contract law", time: "20 min",
+      desc: "A legally binding contract requires specific elements. Read the scenario and decide whether a valid contract exists.",
+      scenario: "<strong>Scenario:</strong> Priya tells her neighbour: 'I'll sell you my bicycle for &pound;80.' Her neighbour replies: 'I accept &mdash; here's the &pound;80.' Priya takes the money. Which statement is correct?",
+      type: "mcq",
+      options: ["No contract &mdash; it must be in writing to be legally binding", "A valid contract exists: there is offer, acceptance, and consideration", "No contract &mdash; there are no witnesses present", "A valid contract exists, but only if both parties are over 18"],
+      correct: 1,
+      feedback: "A contract requires offer, acceptance, consideration, and intention to create legal relations &mdash; all present here. Verbal contracts are legally binding in English law. On the T Level you study contract formation, terms, breach, and remedies."
+    },
+    {
+      title: "Prioritise a client matter",
+      badge: "Client care", time: "15 min",
+      desc: "Legal professionals must manage client expectations carefully. Drag these tasks into priority order.",
+      scenario: "<strong>Scenario:</strong> You work for <em>Blackwood Solicitors</em>. It's 9am. Drag the tasks into priority order.",
+      type: "rank",
+      items: ["A client has emailed to say their court hearing is tomorrow and they haven't received their documents", "File a non-urgent Land Registry application (deadline: end of month)", "Prepare the agenda for next week's team meeting", "Chase a barrister for availability for a case in two months' time"],
+      feedback: "The client facing a court hearing tomorrow is the top priority &mdash; missing court documents could be catastrophic. On the T Level you study professional ethics, client care standards, and legal obligations."
+    },
+    {
+      title: "Classify the legal document",
+      badge: "Legal documents", time: "20 min",
+      desc: "Legal administrators work with many document types. Which document would you use in this situation?",
+      scenario: "<strong>Scenario:</strong> Which document gives someone authority to manage your financial affairs if you lost mental capacity?",
+      type: "mcq",
+      options: ["A will", "A non-disclosure agreement", "A Lasting Power of Attorney", "A statutory declaration"],
+      correct: 2,
+      feedback: "A Lasting Power of Attorney (LPA) allows a named person to make decisions on your behalf if you lose mental capacity. On the T Level you study wills, contracts, court forms, and property documents."
+    },
+    {
+      title: "Apply confidentiality rules",
+      badge: "Professional ethics", time: "15 min",
+      desc: "Legal professionals are bound by strict confidentiality obligations. Which response is correct?",
+      scenario: "<strong>Scenario:</strong> You work at <em>Blackwood Solicitors</em>. A friend asks over lunch: 'Do you know anything about the Davies family? I heard they're in a dispute with their landlord.' How do you respond?",
+      type: "mcq",
+      options: ["Confirm that the Davies family are clients but share no details", "Say nothing &mdash; you cannot confirm or deny whether someone is a client", "Share general background as it is already public knowledge", "Check with your manager first, then share if approved"],
+      correct: 1,
+      feedback: "Legal professional privilege means you cannot even confirm whether someone is a client without their consent. On the T Level you study the SRA Code of Conduct, confidentiality, and the duty to the court."
+    }
+  ]
+};
+
+function buildNav(panel) {
+  const nav = document.getElementById(panel + '-nav');
+  nav.innerHTML = '';
+  taskData[panel].forEach((t, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'task-dot ' + panel;
+    btn.textContent = i + 1;
+    btn.title = t.title;
+    btn.onclick = () => goToTask(panel, i);
+    nav.appendChild(btn);
+  });
+  updateNav(panel);
+}
+
+function updateNav(panel) {
+  document.querySelectorAll('#' + panel + '-nav .task-dot').forEach((d, i) => {
+    d.classList.remove('done', 'current');
+    if (state[panel].done.includes(i)) d.classList.add('done');
+    if (i === state[panel].current) d.classList.add('current');
+  });
+}
+
+function updateProgress(panel) {
+  const n = state[panel].done.length;
+  const total = taskData[panel].length;
+  document.getElementById(panel + '-prog').style.width = Math.round((n / total) * 100) + '%';
+  document.getElementById(panel + '-prog-txt').textContent = n + ' of ' + total + ' tasks';
+}
+
+function goToTask(panel, idx) {
+  state[panel].current = idx;
+  renderTask(panel, idx);
+  updateNav(panel);
+}
+
+function renderTask(panel, idx) {
+  const t = taskData[panel][idx];
+  const container = document.getElementById(panel + '-tasks');
+  document.getElementById(panel + '-complete').classList.remove('show');
+  const badgeColors = { ba: 'background:#E6F1FB;color:#0C447C', ac: 'background:#E1F5EE;color:#085041', ls: 'background:#EEEDFE;color:#3C3489' };
+
+  let activityHTML = '';
+  if (t.type === 'text') {
+    activityHTML = `<div class="activity-area">
+      <div class="activity-label">Your answer</div>
+      <textarea class="text-area" id="${panel}-textarea-${idx}" placeholder="${t.placeholder}"></textarea>
+      <div class="feedback-box feedback-neutral" id="${panel}-fb-${idx}"></div>
+      <div class="action-row">
+        <button class="btn-primary ${panel}" onclick="revealFeedback('${panel}',${idx})">See model answer</button>
+        ${idx < taskData[panel].length - 1 ? `<button class="btn-secondary" onclick="nextTask('${panel}',${idx})">Next task &rarr;</button>` : `<button class="btn-primary ${panel}" onclick="finishPanel('${panel}')">Finish session &rarr;</button>`}
+      </div>
+    </div>`;
+  } else if (t.type === 'mcq') {
+    activityHTML = `<div class="activity-area">
+      <div class="activity-label">Choose the best answer</div>
+      <div class="options-grid" id="${panel}-opts-${idx}">
+        ${t.options.map((o, oi) => `<button class="option-btn" id="${panel}-opt-${idx}-${oi}" onclick="selectMCQ('${panel}',${idx},${oi})">${o}</button>`).join('')}
+      </div>
+      <div class="feedback-box" id="${panel}-fb-${idx}"></div>
+    </div>`;
+  } else if (t.type === 'rank') {
+    activityHTML = `<div class="activity-area">
+      <div class="activity-label">Drag to rank (1 = highest priority)</div>
+      <div class="rank-list" id="${panel}-rank-${idx}">
+        ${t.items.map((item, ri) => `<div class="rank-item" draggable="true" data-idx="${ri}"><span class="handle"><i class="ti ti-grip-vertical" aria-hidden="true"></i></span><span class="rank-num">${ri + 1}</span><span>${item}</span></div>`).join('')}
+      </div>
+      <div class="feedback-box feedback-neutral" id="${panel}-fb-${idx}"></div>
+      <div class="action-row">
+        <button class="btn-primary ${panel}" onclick="revealFeedback('${panel}',${idx})">See rationale</button>
+        ${idx < taskData[panel].length - 1 ? `<button class="btn-secondary" onclick="nextTask('${panel}',${idx})">Next task &rarr;</button>` : `<button class="btn-primary ${panel}" onclick="finishPanel('${panel}')">Finish session &rarr;</button>`}
+      </div>
+    </div>`;
+  }
+
+  container.innerHTML = `<div class="task-card">
+    <div class="task-header">
+      <span class="task-badge" style="${badgeColors[panel]}">${t.badge}</span>
+      <span class="task-time"><i class="ti ti-clock" style="font-size:14px" aria-hidden="true"></i> ${t.time}</span>
+    </div>
+    <div class="task-title">${idx + 1}. ${t.title}</div>
+    <div class="task-desc">${t.desc}</div>
+    <div class="scenario-box ${panel}-border">${t.scenario}</div>
+    ${activityHTML}
+  </div>`;
+
+  if (t.type === 'rank') initDrag(panel, idx);
+}
+
+function selectMCQ(panel, idx, choice) {
+  const t = taskData[panel][idx];
+  document.querySelectorAll('#' + panel + '-opts-' + idx + ' .option-btn').forEach((o, oi) => {
+    o.classList.remove('selected-' + panel, 'correct', 'wrong');
+    if (oi === t.correct) o.classList.add('correct');
+    else if (oi === choice && choice !== t.correct) o.classList.add('wrong');
+  });
+  const fb = document.getElementById(panel + '-fb-' + idx);
+  fb.className = 'feedback-box show ' + (choice === t.correct ? 'feedback-good' : 'feedback-neutral');
+  fb.innerHTML = (choice === t.correct ? '<strong>Correct!</strong> ' : '<strong>Not quite.</strong> ') + t.feedback;
+  if (!state[panel].done.includes(idx)) { state[panel].done.push(idx); updateProgress(panel); updateNav(panel); }
+  const next = idx < taskData[panel].length - 1
+    ? `<button class="btn-secondary" onclick="nextTask('${panel}',${idx})" style="margin-top:10px">Next task &rarr;</button>`
+    : `<button class="btn-primary ${panel}" onclick="finishPanel('${panel}')" style="margin-top:10px">Finish session &rarr;</button>`;
+  fb.insertAdjacentHTML('afterend', next);
+}
+
+function revealFeedback(panel, idx) {
+  const fb = document.getElementById(panel + '-fb-' + idx);
+  fb.className = 'feedback-box show feedback-good';
+  fb.innerHTML = taskData[panel][idx].feedback;
+  if (!state[panel].done.includes(idx)) { state[panel].done.push(idx); updateProgress(panel); updateNav(panel); }
+}
+
+function nextTask(panel, idx) {
+  const next = idx + 1;
+  if (next < taskData[panel].length) { state[panel].current = next; renderTask(panel, next); updateNav(panel); }
+}
+
+function finishPanel(panel) {
+  if (!state[panel].done.includes(state[panel].current)) { state[panel].done.push(state[panel].current); updateProgress(panel); updateNav(panel); }
+  document.getElementById(panel + '-tasks').innerHTML = '';
+  document.getElementById(panel + '-complete').classList.add('show');
+}
+
+function switchPanel(panel) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + panel).classList.add('active');
+  document.querySelector('.tab-btn.' + panel).classList.add('active');
+}
+
+function initDrag(panel, idx) {
+  const list = document.getElementById(panel + '-rank-' + idx);
+  if (!list) return;
+  let dragged = null;
+  list.querySelectorAll('.rank-item').forEach(item => {
+    item.addEventListener('dragstart', () => { dragged = item; item.style.opacity = '0.5'; });
+    item.addEventListener('dragend', () => { item.style.opacity = '1'; dragged = null; updateRankNums(list); });
+    item.addEventListener('dragover', e => { e.preventDefault(); const after = getDragAfter(list, e.clientY); if (after) list.insertBefore(dragged, after); else list.appendChild(dragged); });
+  });
+}
+
+function getDragAfter(list, y) {
+  return [...list.querySelectorAll('.rank-item')].reduce((closest, child) => {
+    const offset = y - child.getBoundingClientRect().top - child.getBoundingClientRect().height / 2;
+    return (offset < 0 && offset > closest.offset) ? { offset, element: child } : closest;
+  }, { offset: Number.NEGATIVE_INFINITY }).element;
+}
+
+function updateRankNums(list) {
+  list.querySelectorAll('.rank-item').forEach((item, i) => { item.querySelector('.rank-num').textContent = i + 1; });
+}
+
+['ba', 'ac', 'ls'].forEach(panel => { buildNav(panel); renderTask(panel, 0); });
+</script>
+</body>
+</html>
